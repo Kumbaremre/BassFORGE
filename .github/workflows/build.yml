@@ -2,7 +2,13 @@ name: Build BassForge (Windows VST3)
 
 on:
   push:
+    branches: [main]
+  release:
+    types: [published]
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   windows:
@@ -21,3 +27,12 @@ jobs:
         with:
           name: BassForge-VST3-Windows
           path: build/BassForge_artefacts/Release/VST3
+
+      - name: Attach to release
+        if: github.event_name == 'release'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          Compress-Archive -Path build/BassForge_artefacts/Release/VST3/BassForge.vst3 -DestinationPath BassForge-Windows-VST3.zip
+          gh release upload "${{ github.event.release.tag_name }}" BassForge-Windows-VST3.zip --clobber
