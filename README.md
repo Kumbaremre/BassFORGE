@@ -1,4 +1,4 @@
-# BassForge 🔥
+# BassForge 
 
 808, synth bass ve reese'lere karakter katan, onları güçlendiren VST3 efekt plugin'i.
 FL Studio, Ableton Live ve Reaper'da çalışır (Windows).
