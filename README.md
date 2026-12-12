@@ -33,9 +33,4 @@ Her şey 4x oversampling ile işlenir, bu yüzden distortion temiz ve aliasing's
 
 ---
 
-## Kod nerede?
 
-- `PluginProcessor.cpp`: ses işleme (DSP). Saturasyon eğrileri `shape()` fonksiyonunda.
-- `PluginEditor.cpp`: arayüz. Renkler `PluginEditor.h` içindeki `Theme` kısmında.
-
-Yeni mod eklemek, renkleri değiştirmek ya da yeni knob koymak istersen söyle, beraber ekleriz.
